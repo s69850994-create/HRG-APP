@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="so" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hirgal Groups (HRG) — Fikradahaaga oo Hirgala</title>
+    <meta name="theme-color" content="#000000">
+    <!-- Inline PWA Manifest (Hal fayl oo keliya) -->
+    <link rel="manifest" href='data:application/manifest+json,{"name":"Hirgal Groups (HRG)","short_name":"HRG","start_url":".","display":"standalone","background_color":"#000000","theme_color":"#000000","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 220 220%27%3E%3Crect width=%27220%27 height=%27220%27 rx=%2744%27 fill=%27%23000000%27/%3E%3Ctext x=%2750%25%27 y=%2755%25%27 text-anchor=%27middle%27 dominant-baseline=%27middle%27 fill=%27%23F59E0B%27 font-family=%27Arial%27 font-weight=%27900%27 font-size=%2778%27%3EHRG%3C/text%3E%3C/svg%3E","sizes":"192x192 512x512","type":"image/svg+xml"}]}'>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="HRG">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pureBlack: '#000000',
+                        matteBlack: '#0A0A0A',
+                        obsidian: '#121212',
+                        hrgGold: '#F59E0B',
+                        hrgGoldBright: '#FBBF24',
+                        hrgGoldHover: '#D97706',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Montserrat', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #000000; color: #FFFFFF; overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #000000; }
+        ::-webkit-scrollbar-thumb { background: #262626; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F59E0B; }
+        #splash-screen { transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+        #splash-screen.splash-hidden { opacity: 0; transform: scale(1.04) translateY(-18px); pointer-events: none; }
+        #main-app { transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+        #main-app.app-hidden { opacity: 0; transform: translateY(20px); pointer-events: none; }
+        #orders-drawer-panel { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+        .card-hrg { background-color: #0A0A0A; border: 1px solid rgba(245, 158, 11, 0.22); transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+        .card-hrg:hover { background-color: #121212; border-color: rgba(245, 158, 11, 0.85); transform: translateY(-4px); box-shadow: 0 22px 45px -18px rgba(245, 158, 11, 0.2); }
+        @keyframes subtleFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+        .logo-float { animation: subtleFloat 4.5s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-pureBlack text-white font-sans antialiased selection:bg-hrgGold selection:text-pureBlack">
+    <!-- SPLASH SCREEN -->
+    <section id="splash-screen" class="fixed inset-0 z-50 bg-pureBlack flex flex-col items-center justify-center px-6 text-center">
+        <div class="logo-float mb-8">
+            <svg class="w-36 h-36 sm:w-44 sm:h-44 mx-auto drop-shadow-[0_0_28px_rgba(245,158,11,0.28)]" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Hirgal Groups HRG Logo">
+                <rect x="8" y="8" width="204" height="204" rx="44" fill="#0A0A0A" stroke="#F59E0B" stroke-width="5"/>
+                <rect x="22" y="22" width="176" height="176" rx="34" fill="#000000" stroke="#F59E0B" stroke-width="1.5" stroke-opacity="0.35"/>
+                <path d="M46 72V148M46 110H76M76 72V148" stroke="#F59E0B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M96 148V72H122C136 72 144 80 144 93C144 106 136 114 122 114H96M122 114L145 148" stroke="#FBBF24" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M180 86C174 77 166 72 156 72" stroke="#F59E0B" stroke-width="10" stroke-linecap="round"/>
+                <path d="M168 110H182V138C176 145 166 149 156 149" stroke="#F59E0B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="46" y1="168" x2="174" y2="168" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" stroke-opacity="0.6"/>
+            </svg>
+        </div>
+        <h1 class="font-display text-3xl sm:text-5xl font-black tracking-tight text-white mb-2">HIRGAL <span class="text-hrgGold">GROUPS</span></h1>
+        <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-hrgGold/85 font-semibold mb-10">Fikradahaaga oo Hirgala</p>
+        <button type="button" onclick="enterMainApp()" class="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-hrgGold text-pureBlack font-display font-black text-sm tracking-wide hover:bg-hrgGoldBright active:scale-95 transition-all shadow-lg shadow-hrgGold/25">
+            <span>Guji</span>
+            <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
+        </button>
+    </section>
+
+    <!-- MAIN APP -->
+    <div id="main-app" class="hidden app-hidden min-h-screen flex flex-col bg-pureBlack">
+        <header class="sticky top-0 z-40 bg-pureBlack/90 backdrop-blur-md border-b border-hrgGold/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+                <button type="button" onclick="showSplashScreen()" class="flex items-center gap-2.5 group text-left">
+                    <div class="w-9 h-9 rounded-xl bg-matteBlack border border-hrgGold/50 flex items-center justify-center"><span class="font-display font-black text-xs text-hrgGold">HRG</span></div>
+                    <div class="hidden sm:block leading-tight">
+                        <span class="block font-display text-sm font-black text-white group-hover:text-hrgGold transition-colors">HIRGAL GROUPS</span>
+                        <span class="block text-[10px] text-neutral-400">Garowe, Puntland</span>
+                    </div>
+                </button>
+                <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-neutral-300">
+                    <a href="#waaxyaha" class="hover:text-hrgGold transition-colors">Waaxyaha</a>
+                    <a href="#suuqa" class="hover:text-hrgGold transition-colors">Suuqa &amp; Baaritaanka</a>
+                    <a href="#lacag-bixinta" class="hover:text-hrgGold transition-colors">Lacag-bixinta</a>
+                    <a href="#xafiiska-warbixinada" class="hover:text-hrgGold transition-colors">Xafiiska Warbixinada</a>
+                </nav>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="openListingModal()" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-full bg-matteBlack border border-hrgGold/45 text-hrgGold text-xs font-bold hover:bg-hrgGold hover:text-pureBlack transition-colors">+ Soo Dhig</button>
+                    <button type="button" onclick="openOrdersDrawer()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-hrgGold text-pureBlack text-xs font-bold hover:bg-hrgGoldBright transition-colors">
+                        <span>Dalabaadkayga</span>
+                        <span id="header-order-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-pureBlack text-hrgGold text-[10px] font-black">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1">
+            <section class="relative overflow-hidden border-b border-hrgGold/15 bg-gradient-to-b from-matteBlack to-pureBlack">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 text-center">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-pureBlack border border-hrgGold/40 text-hrgGold text-[11px] font-bold uppercase tracking-widest mb-5">Xarunta Fursadaha, Xirfadda &amp; Suuqa &bull; Garowe</span>
+                    <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight max-w-4xl mx-auto">Fikradahaaga oo <span class="text-hrgGold">Hirgala</span></h2>
+                    <p class="text-sm sm:text-base text-neutral-400 max-w-2xl mx-auto mt-4 leading-relaxed">Hirgal Groups (HRG) waa madal isku xirta shaqo-doonka, kireynta &amp; iibka alaabta, tababarrada xirfadda, iyo la-talinta ganacsiyada yaryar ee Garowe.</p>
+                    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                        <a href="#suuqa" class="px-6 py-3 rounded-full bg-hrgGold text-pureBlack font-bold text-sm hover:bg-hrgGoldBright transition-colors">Baar Suuqa &amp; Adeegyada</a>
+                        <button type="button" onclick="openListingModal()" class="px-6 py-3 rounded-full bg-pureBlack border border-hrgGold/50 text-hrgGold font-bold text-sm hover:bg-hrgGold/10 transition-colors">+ Ku Dar Alaab / Adeeg</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="waaxyaha" class="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-hrgGold">Nidaamka HRG</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-black text-white mt-1">Afarta Waaxood ee Rasmiga ah</h2>
+                    </div>
+                    <p class="text-xs text-neutral-400">Dooro waaxda aad rabto si aad isla markiiba u dalbato adeeg.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <article class="card-hrg rounded-3xl p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-lg font-black text-white mb-2">HIRGAL MARKET</h3>
+                            <p class="text-xs text-neutral-400 leading-relaxed">Kireynta qalabka, iibka alaabta, iyo dalabka wadajirka ah (Group Buying) ee Garowe.</p>
+                        </div>
+                        <button type="button" onclick="openOrderModal('HIRGAL MARKET')" class="mt-6 w-full py-2.5 rounded-full bg-hrgGold text-pureBlack text-xs font-bold hover:bg-hrgGoldBright transition-colors">Dalbo Adeeg &rarr;</button>
+                    </article>
+                    <article class="card-hrg rounded-3xl p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-lg font-black text-white mb-2">HIRGAL JOBS</h3>
+                            <p class="text-xs text-neutral-400 leading-relaxed">Shaqo-raadis, micro-gigs, iyo xulista shaqaalaha la aamini karo ee ganacsiyada.</p>
+                        </div>
+                        <button type="button" onclick="openOrderModal('HIRGAL JOBS')" class="mt-6 w-full py-2.5 rounded-full bg-hrgGold text-pureBlack text-xs font-bold hover:bg-hrgGoldBright transition-colors">Dalbo Adeeg &rarr;</button>
+                    </article>
+                    <article class="card-hrg rounded-3xl p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-lg font-black text-white mb-2">HIRGAL SKILLS</h3>
+                            <p class="text-xs text-neutral-400 leading-relaxed">Tababarrada, Academic Clinic (CV, Excel, proposals), iyo diyaarinta portfolio.</p>
+                        </div>
+                        <button type="button" onclick="openOrderModal('HIRGAL SKILLS')" class="mt-6 w-full py-2.5 rounded-full bg-hrgGold text-pureBlack text-xs font-bold hover:bg-hrgGoldBright transition-colors">Dalbo Adeeg &rarr;</button>
+                    </article>
+                    <article class="card-hrg rounded-3xl p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-lg font-black text-white mb-2">HIRGAL START</h3>
+                            <p class="text-xs text-neutral-400 leading-relaxed">La-talinta ganacsiga, habaynta xisaabaadka, iyo hirgelinta fikradaha cusub.</p>
+                        </div>
+                        <button type="button" onclick="openOrderModal('HIRGAL START')" class="mt-6 w-full py-2.5 rounded-full bg-hrgGold text-pureBlack text-xs font-bold hover:bg-hrgGoldBright transition-colors">Dalbo Adeeg &rarr;</button>
+                    </article>
+                </div>
+            </section>
+
+            <section id="suuqa" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-t border-hrgGold/15">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-hrgGold">Suuqa &amp; Adeegyada Live</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-black text-white mt-1">Baar Alaabta, Shaqada &amp; Adeegyada</h2>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+                        <input id="catalog-search" type="search" oninput="renderCatalog()" placeholder="Raadi: Camera, Excel, Accounting..." class="w-full sm:w-72 px-4 py-2.5 rounded-full bg-matteBlack border border-hrgGold/35 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-hrgGold">
+                        <button type="button" onclick="openListingModal()" class="px-5 py-2.5 rounded-full bg-hrgGold text-pureBlack text-xs font-bold hover:bg-hrgGoldBright transition-colors whitespace-nowrap">+ Soo Dhig Xayeysiis / Alaab</button>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 mb-8">
+                    <button type="button" data-cat="ALL" onclick="setCatalogFilter('ALL')" class="cat-tab px-4 py-2 rounded-full text-xs font-bold bg-hrgGold text-pureBlack transition-colors">Dhammaan</button>
+                    <button type="button" data-cat="HIRGAL MARKET" onclick="setCatalogFilter('HIRGAL MARKET')" class="cat-tab px-4 py-2 rounded-full text-xs font-bold bg-pureBlack text-neutral-300 border border-hrgGold/25 hover:border-hrgGold transition-colors">Market</button>
+                    <button type="button" data-cat="HIRGAL JOBS" onclick="setCatalogFilter('HIRGAL JOBS')" class="cat-tab px-4 py-2 rounded-full text-xs font-bold bg-pureBlack text-neutral-300 border border-hrgGold/25 hover:border-hrgGold transition-colors">Jobs</button>
+                    <button type="button" data-cat="HIRGAL SKILLS" onclick="setCatalogFilter('HIRGAL SKILLS')" class="cat-tab px-4 py-2 rounded-full text-xs font-bold bg-pureBlack text-neutral-300 border border-hrgGold/25 hover:border-hrgGold transition-colors">Skills</button>
+                    <button type="button" data-cat="HIRGAL START" onclick="setCatalogFilter('HIRGAL START')" class="cat-tab px-4 py-2 rounded-full text-xs font-bold bg-pureBlack text-neutral-300 border border-hrgGold/25 hover:border-hrgGold transition-colors">Start</button>
+                </div>
+                <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </section>
+
+            <section id="lacag-bixinta" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-t border-hrgGold/15">
+                <div class="mb-8">
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-hrgGold">Lacag-bixinta Rasmiga ah</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-black text-white mt-1">Sida Lacagta Loogu Diro HRG</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="card-hrg rounded-3xl p-6 space-y-4">
+                        <div class="flex items-center justify-between"><span class="text-xs font-black uppercase tracking-wider text-hrgGold">SAHAL / Golis</span><span class="text-[10px] px-2.5 py-1 rounded-full bg-pureBlack border border-hrgGold/30 text-neutral-300">Mobile Money</span></div>
+                        <p id="display-sahal" class="font-display text-xl font-black text-white tracking-wide">+252 90 700 0000</p>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="copyTextValue(SAHAL_NUMBER, this, 'Koobiyeey')" class="flex-1 py-2 rounded-full bg-pureBlack border border-hrgGold/45 text-hrgGold text-xs font-bold hover:bg-hrgGold/10 transition-colors">Koobiyeey</button>
+                            <button type="button" onclick="openPaymentConfirm('SAHAL / Golis')" class="flex-1 py-2 rounded-full bg-hrgGold text-pureBlack text-xs font-bold hover:bg-hrgGoldBright transition-colors">Xaqiiji</button>
+                        </div>
+                    </div>
+                    <div class="card-hrg rounded-3xl p-6 space-y-4">
+                        <div class="flex items-center justify-between"><span class="text-xs font-black uppercase tracking-wider text-hrgGold">eDahab</span><span class="text-[10px] px-2.5 py-1 rounded-full bg-pureBlack border border-hrgGold/30 text-neutral-300">Mobile Money</span></div>
+                        <p id="display-edahab" class="font-display text-xl font-black text-white tracking-wide">+252 65 700 0000</p>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="copyTextValue(EDAHAB_NUMBER, this, 'Koobiyeey')" class="flex-1 py-2 rounded-full bg-pureBlack border border-hrgGold/45 text-hrgGold text-xs font-bold hover:bg-hrgGold/10 transition-colors">Koobiyeey</button>
+                            <button type="button" onclick="openPaymentConfirm('eDahab')" class="flex-1 py-2 rounded-full bg-hrgGold text-pureBlack text-xs font-bold hover:bg-hrgGoldBright transition-colors">Xaqiiji</button>
+                        </div>
+                    </div>
+                    <div class="card-hrg rounded-3xl p-6 space-y-4">
+                        <div class="flex items-center justify-between"><span class="text-xs font-black uppercase tracking-wider text-hrgGold">Bangi / Salaama</span><span class="text-[10px] px-2.5 py-1 rounded-full bg-pureBlack border border-hrgGold/30 text-neutral-300">Account</span></div>
+                        <p id="display-bank" class="font-display text-xl font-black text-white tracking-wide">3001-2345-6789</p>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="copyTextValue(BANK_ACCOUNT, this, 'Koobiyeey')" class="flex-1 py-2 rounded-full bg-pureBlack border border-hrgGold/45 text-hrgGold text-xs font-bold hover:bg-hrgGold/10 transition-colors">Koobiyeey</button>
+                            <button type="button" onclick="openPaymentConfirm('Bangi / Salaama')" class="flex-1 py-2 rounded-full bg-hrgGold text-pureBlack text-xs font-bold hover:bg-hrgGoldBright transition-colors">Xaqiiji</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="xafiiska-warbixinada" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-t border-hrgGold/15">
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                    <div class="lg:col-span-2 space-y-5">
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-hrgGold">Xiriirka Rasmiga ah</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-black text-white">Xafiiska Warbixinada &amp; Fariimaha</h2>
+                        <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">Soo dir cabasho, xaqiijin lacag-bixin, ama warbixin toos ah. Waxay ku kaydsamaysaa taleefankaaga (Offline), isla markaana waxaad toos ugu diri kartaa WhatsApp ama Email.</p>
+                        <div class="rounded-3xl bg-matteBlack border border-hrgGold/25 p-5 space-y-3 text-xs">
+                            <div class="flex items-center justify-between gap-2"><span class="text-neutral-400">Goobta</span><span class="font-bold text-white">Garowe, Puntland, Somalia</span></div>
+                            <div class="flex items-center justify-between gap-2"><span class="text-neutral-400">Saacadaha</span><span class="font-bold text-white">Sabti – Khamiis (8:00 AM – 6:00 PM)</span></div>
+                            <div class="flex items-center justify-between gap-2"><span class="text-neutral-400">WhatsApp</span><span id="display-office-whatsapp" class="font-bold text-hrgGold">+252907000000</span></div>
+                            <div class="flex items-center justify-between gap-2"><span class="text-neutral-400">Email</span><span id="display-office-email" class="font-bold text-hrgGold">xafiiska@hirgalgroups.com</span></div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-3 rounded-3xl bg-matteBlack border border-hrgGold/30 p-6 sm:p-8">
+                        <form id="hrg-report-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div><label for="report-name" class="block text-xs font-semibold text-hrgGold uppercase tracking-wider mb-1.5">Magacaaga</label><input id="report-name" type="text" required placeholder="Geli magacaaga" class="w-full px-4 py-3 rounded-xl bg-pureBlack border border-hrgGold/30 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-hrgGold"></div>
+                                <div><label for="report-contact" class="block text-xs font-semibold text-hrgGold uppercase tracking-wider mb-1.5">WhatsApp / Email</label><input id="report-contact" type="text" required placeholder="+252 90..." class="w-full px-4 py-3 rounded-xl bg-pureBlack border border-hrgGold/30 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-hrgGold"></div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div><label for="report-type" class="block text-xs font-semibold text-hrgGold uppercase tracking-wider mb-1.5">Nooca Farriinta</label><select id="report-type" class="w-full px-4 py-3 rounded-xl bg-pureBlack border border-hrgGold/30 text-white text-sm focus:outline-none focus:border-hrgGold"><option value="Warbixin Guud">Warbixin Guud</option><option value="Xaqiijin Lacag">Xaqiijin Lacag</option><option value="Cabasho / Caawimaad">Cabasho / Caawimaad</option><option value="Wada-shaqayn Ganacsi">Wada-shaqayn Ganacsi</option></select></div>
+                                <div><label for="report-ref" class="block text-xs font-semibold text-hrgGold uppercase tracking-wider mb-1.5">Ref ID (Ikhtiyaari)</label><input id="report-ref" type="text" placeholder="TXN- / Dalab ID" class="w-full px-4 py-3 rounded-xl bg-pureBlack border border-hrgGold/30 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-hrgGold"></div>
+                            </div>
+                            <div><label for="report-message" class="block text-xs font-semibold text-hrgGold uppercase tracking-wider mb-1.5">Farriintaada</label><textarea id="report-message" rows="3" required placeholder="Qor warbixintaada ama codsigaaga..." class="w-full px-4 py-3 rounded-xl bg-pureBlack border border-hrgGold/30 text-white placeholder-neutral-500 text-sm focus:outline-none focus:border-hrgGold resize-none"></textarea></div>
+                            <button type="submit" class="w-full py-3.5 rounded-full bg-hrgGold text-pureBlack font-bold text-sm hover:bg-hrgGoldBright transition-colors">Dir &amp; Kaydi Warbixinta</button>
+                            <div id="report-confirmation" class="hidden rounded-2xl bg-pureBlack border border-hrgGold/50 p-4 space-y-3 text-center">
+                                <p class="text-xs font-bold text-hrgGold">Warbixintaada si guul leh ayaa loo kaydiyay (Offline)!</p>
+                                <div class="flex flex-col sm:flex-row gap-2 justify-center">
+                                    <a id="report-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-hrgGold text-pureBlack text-xs font-bold">Toos ugu Dir WhatsApp</a>
+                                    <a id="report-email-link" href="#" class="px-4 py-2 rounded-full bg-matteBlack border border-hrgGold/45 text-hrgGold text-xs font-bold">Toos ugu Dir Email</a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="border-t border-hrgGold/20 bg-matteBlack py-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-neutral-400">
+                <p>&copy; 2026 <span class="text-hrgGold font-bold">Hirgal Groups (HRG)</span> — Fikradahaaga oo Hirgala.</p>
+                <p>Garowe, Puntland, Somalia</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- MODALS -->
+    <div id="order-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-pureBlack/85 backdrop-blur-sm">
+        <div class="w-full max-w-lg bg-obsidian border border-hrgGold/45 rounded-3xl p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeOrderModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-pureBlack border border-hrgGold/30 text-hrgGold hover:bg-hrgGold hover:text-pureBlack flex items-center justify-center">✕</button>
+            <span id="modal-division-badge" class="inline-block text-[11px] font-bold uppercase tracking-widest text-hrgGold mb-2">HIRGAL MARKET</span>
+            <h3 class="font-display text-2xl font-black text-white mb-1">Dalbo Adeeg</h3>
+            <p class="text-xs text-neutral-400 mb-6">Buuxi foomka — si toos ah ayuu ugu kaydsamayaa taleefankaaga (Offline).</p>
+            <form id="hrg-order-form" class="space-y-4">
+                <input type="hidden" id="modal-division-input" value="HIRGAL MARKET">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-semibold text-hrgGold uppercase mb-1.5">Magacaaga</label><input id="modal-name" type="text" required placeholder="Geli magacaaga" class="w-full px-4 py-3 rounded-xl bg-pureBlack border border-hrgGold/30 text-white text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-hrgGold uppercase mb-1.5">WhatsApp</label><input id="modal-phone" type="text" required placeholder="+252 90..." class="w-full px-4 py-3 rounded-xl bg-pureBlack border border-hrgGold/30 text-white text-sm"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-semibold text-hrgGold uppercase mb-1.5">Lacag-bixinta</label><select id="modal-payment-method" class="w-full px-4 py-3 rounded-xl bg-pureBlack border border-hrgGold/30 text-white text-sm"><option value="Weli Lama Bixin">Weli Lama Bixin</option><option value="SAHAL / Golis">SAHAL / Golis</option><option value="eDahab">eDahab</option><option value="Bangi / Salaama">Bangi / Salaama</option></select></div>
+                    <div><label class="block text-xs font-semibold text-hrgGold uppercase mb-1.5">Ref ID</label><input id="modal-ref-id" type="text" placeholder="TXN-..." class="w-full px-4 py-3 rounded-xl bg-pureBlack border border-hrgGold/30 text-white text-sm"></div>
+                </div>
+                <div><label class="block text-xs font-semibold text-hrgGold uppercase mb-1.5">Waqtiga La Rabo</label><input id="modal-time" type="text" placeholder="Tusaale: Berri 10:00 AM" class="w-full px-4 py-3 rounded-xl bg-pureBlack border border-hrgGold/30 text-white text-sm"></div>
+                <div><label class="block text-xs font-semibold text-hrgGold uppercase mb-1.5">Faahfaahin</label><textarea id="modal-details" rows="3" required placeholder="Qor waxaad u baahan tahay..." class="w-full px-4 py-3 rounded-xl bg-pureBlack border border-hrgGold/30 text-white text-sm resize-none"></textarea></div>
+                <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                    <button type="submit" class="flex-1 py-3.5 px-5 rounded-full bg-hrgGold text-pureBlack font-bold text-sm">Kaydi Dalabka (Offline)</button>
+                    <button type="button" onclick="sendDraftToWhatsApp()" class="flex-1 py-3.5 px-5 rounded-full bg-pureBlack border border-hrgGold/55 text-hrgGold font-bold text-sm">Toos ugu Dir WhatsApp</button>
+                </div>
+                <div id="modal-success" class="hidden rounded-xl bg-pureBlack border border-hrgGold/50 p-3 text-center text-xs font-semibold text-hrgGold">Dalabkaaga si guul leh ayaa loo kaydiyay (Offline)!</div>
+            </form>
+        </div>
+    </div>
+
+    <div id="listing-modal" class="fixed inset-0 z-[72] hidden items-center justify-center p-4 bg-pureBlack/85 backdrop-blur-sm">
+        <div class="w-full max-w-lg bg-obsidian border border-hrgGold/45 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeListingModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-pureBlack border border-hrgGold/30 text-hrgGold hover:bg-hrgGold hover:text-pureBlack flex items-center justify-center">✕</button>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-hrgGold mb-2">Diiwaangeli Cusub</span>
+            <h3 class="font-display text-2xl font-black text-white mb-1">Soo Dhig Xayeysiis / Alaab</h3>
+            <form id="hrg-listing-form" class="space-y-4 mt-4">
+                <div><label class="block text-xs font-semibold text-hrgGold uppercase mb-1.5">Magaca Alaabta / Shaqada</label><input id="list-title" type="text" required class="w-full px-4 py-3 rounded-xl bg-pureBlack border border-hrgGold/30 text-white text-sm"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div><label class="block text-xs font-semibold text-hrgGold uppercase mb-1.5">Waaxda</label><select id="list-division" class="w-full px-4 py-3 rounded-xl bg-pureBlack border border-hrgGold/30 text-white text-sm"><option value="HIRGAL MARKET">Hirgal Market</option><option value="HIRGAL JOBS">Hirgal Jobs</option><option value="HIRGAL SKILLS">Hirgal Skills</option><option value="HIRGAL START">Hirgal Start</option></select></div>
+                    <div><label class="block text-xs font-semibold text-hrgGold uppercase mb-1.5">Qiimaha</label><input id="list-price" type="text" required class="w-full px-4 py-3 rounded-xl bg-pureBlack border border-hrgGold/30 text-white text-sm"></div>
+                </div>
+                <div><label class="block text-xs font-semibold text-hrgGold uppercase mb-1.5">Goobta</label><input id="list-location" type="text" value="Garowe, Puntland" required class="w-full px-4 py-3 rounded-xl bg-pureBlack border border-hrgGold/30 text-white text-sm"></div>
+                <div><label class="block text-xs font-semibold text-hrgGold uppercase mb-1.5">Faahfaahin</label><textarea id="list-desc" rows="3" required class="w-full px-4 py-3 rounded-xl bg-pureBlack border border-hrgGold/30 text-white text-sm resize-none"></textarea></div>
+                <button type="submit" class="w-full py-3.5 px-5 rounded-full bg-hrgGold text-pureBlack font-bold text-sm">Ku Dar Suuqa (Offline)</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="orders-drawer" class="fixed inset-0 z-[80] hidden">
+        <div onclick="closeOrdersDrawer()" class="absolute inset-0 bg-pureBlack/80 backdrop-blur-sm"></div>
+        <aside id="orders-drawer-panel" class="absolute top-0 right-0 h-full w-full max-w-md bg-matteBlack border-l border-hrgGold/30 translate-x-full flex flex-col">
+            <div class="p-6 border-b border-hrgGold/20 flex items-center justify-between">
+                <div><h3 class="font-display text-xl font-black text-white">Dalabaadkayga &amp; Warbixinnada</h3><p class="text-xs text-neutral-400 mt-0.5">100% Offline</p></div>
+                <button onclick="closeOrdersDrawer()" class="w-9 h-9 rounded-full bg-pureBlack border border-hrgGold/30 text-hrgGold flex items-center justify-center">✕</button>
+            </div>
+            <div class="px-6 py-3 border-b border-hrgGold/15 flex items-center gap-2">
+                <button type="button" data-filter="all" onclick="setDrawerFilter('all')" class="drawer-tab flex-1 py-2 rounded-full text-xs font-bold bg-hrgGold text-pureBlack">Dhammaan</button>
+                <button type="button" data-filter="order" onclick="setDrawerFilter('order')" class="drawer-tab flex-1 py-2 rounded-full text-xs font-bold bg-pureBlack text-neutral-300 border border-hrgGold/25">Dalabaad</button>
+                <button type="button" data-filter="report" onclick="setDrawerFilter('report')" class="drawer-tab flex-1 py-2 rounded-full text-xs font-bold bg-pureBlack text-neutral-300 border border-hrgGold/25">Warbixinno</button>
+            </div>
+            <div id="orders-list" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+        </aside>
+    </div>
+
+    <script>
+        const HRG_WHATSAPP_NUMBER = "252907000000", HRG_OFFICE_EMAIL = "xafiiska@hirgalgroups.com";
+        const SAHAL_NUMBER = "+252 90 700 0000", EDAHAB_NUMBER = "+252 65 700 0000", BANK_ACCOUNT = "3001-2345-6789";
+        const STORAGE_KEY = "hrg_offline_orders_v2", REPORTS_KEY = "hrg_offline_reports_v1", LISTINGS_KEY = "hrg_catalog_listings_v1";
+        let currentDrawerFilter = "all", currentCatalogFilter = "ALL";
+        const DEFAULT_LISTINGS = [
+            { id: 101, division: "HIRGAL MARKET", title: "Event Chair & Sound Rental", price: "$45 / munaasabad", location: "Garowe, Hantiwadaag", desc: "Kuraas nadiif ah, miisas, iyo qalabka codka." },
+            { id: 102, division: "HIRGAL MARKET", title: "Camera Kit Rental (4K + Gimbal)", price: "$25 / maalin", location: "Garowe, Bartamaha", desc: "Kaamiro 4K ah, lens, iyo gimbal." },
+            { id: 103, division: "HIRGAL JOBS", title: "Micro-Gig Accounting Assistant", price: "$150 / mashruuc", location: "Garowe (Remote/Xafiis)", desc: "Kalkaaliye xisaabaad oo 2 toddobaad ah." },
+            { id: 104, division: "HIRGAL SKILLS", title: "Excel & CV Clinic", price: "$10 / qof", location: "Garowe / Online", desc: "Tababar Excel & diyaarinta CV." },
+            { id: 105, division: "HIRGAL START", title: "Small Business Bookkeeping Setup", price: "$60 / xirmo", location: "Garowe, Puntland", desc: "Dhisidda nidaamka xisaabaadka ganacsiga." },
+            { id: 106, division: "HIRGAL MARKET", title: "Group Buy Office Supplies", price: "Qiime Jumlad ah", location: "Garowe Market", desc: "Dalab wadajir ah oo agabka xafiisyada ah." }
+        ];
+        const splashScreen = document.getElementById("splash-screen"), mainApp = document.getElementById("main-app");
+        const orderModal = document.getElementById("order-modal"), listingModal = document.getElementById("listing-modal");
+        const ordersDrawer = document.getElementById("orders-drawer"), ordersDrawerPanel = document.getElementById("orders-drawer-panel");
+        function enterMainApp() { mainApp.classList.remove("hidden"); requestAnimationFrame(() => { splashScreen.classList.add("splash-hidden"); mainApp.classList.remove("app-hidden"); }); setTimeout(() => { splashScreen.classList.add("hidden"); window.scrollTo({ top: 0, behavior: "smooth" }); }, 680); }
+        function showSplashScreen() { splashScreen.classList.remove("hidden"); requestAnimationFrame(() => { splashScreen.classList.remove("splash-hidden"); mainApp.classList.add("app-hidden"); }); setTimeout(() => { mainApp.classList.add("hidden"); }, 680); }
+        function openOrderModal(d) { document.getElementById("modal-division-badge").textContent = d; document.getElementById("modal-division-input").value = d; document.getElementById("modal-success").classList.add("hidden"); orderModal.classList.remove("hidden"); orderModal.classList.add("flex"); }
+        function closeOrderModal() { orderModal.classList.add("hidden"); orderModal.classList.remove("flex"); }
+        function openOrdersDrawer() { renderOrders(); ordersDrawer.classList.remove("hidden"); requestAnimationFrame(() => ordersDrawerPanel.classList.remove("translate-x-full")); }
+        function closeOrdersDrawer() { ordersDrawerPanel.classList.add("translate-x-full"); setTimeout(() => ordersDrawer.classList.add("hidden"), 340); }
+        function getOrders() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch (e) { return []; } }
+        function saveOrders(o) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(o)); } catch (e) {} updateOrderBadge(); }
+        function getReports() { try { return JSON.parse(localStorage.getItem(REPORTS_KEY) || "[]"); } catch (e) { return []; } }
+        function saveReports(r) { try { localStorage.setItem(REPORTS_KEY, JSON.stringify(r)); } catch (e) {} updateOrderBadge(); }
+        function updateOrderBadge() { document.getElementById("header-order-badge").textContent = getOrders().length + getReports().length; }
+        function deleteOrder(id) { saveOrders(getOrders().filter(o => o.id !== id)); renderOrders(); }
+        function deleteReport(id) { saveReports(getReports().filter(r => r.id !== id)); renderOrders(); }
+        function setDrawerFilter(f) { currentDrawerFilter = f; document.querySelectorAll(".drawer-tab").forEach(b => b.className = b.getAttribute("data-filter") === f ? "drawer-tab flex-1 py-2 rounded-full text-xs font-bold bg-hrgGold text-pureBlack" : "drawer-tab flex-1 py-2 rounded-full text-xs font-bold bg-pureBlack text-neutral-300 border border-hrgGold/25"); renderOrders(); }
+        function copyTextValue(v, btn, lbl) { navigator.clipboard?.writeText(v).catch(()=>{}); if(btn){ btn.textContent="La Koobiyeyay!"; setTimeout(()=>btn.textContent=lbl,1500); } }
+        function openPaymentConfirm(m) { document.getElementById("report-type").value = "Xaqiijin Lacag"; document.getElementById("report-message").value = `Waxaan lacag ku soo diray ${m}. Fadlan ii xaqiiji.`; document.getElementById("xafiiska-warbixinada").scrollIntoView({ behavior: "smooth" }); }
+        function getListings() { try { const p = JSON.parse(localStorage.getItem(LISTINGS_KEY) || "[]"); return p.length ? p : DEFAULT_LISTINGS; } catch (e) { return DEFAULT_LISTINGS; } }
+        function saveListings(i) { try { localStorage.setItem(LISTINGS_KEY, JSON.stringify(i)); } catch (e) {} }
+        function setCatalogFilter(c) { currentCatalogFilter = c; document.querySelectorAll(".cat-tab").forEach(b => b.className = b.getAttribute("data-cat") === c ? "cat-tab px-4 py-2 rounded-full text-xs font-bold bg-hrgGold text-pureBlack" : "cat-tab px-4 py-2 rounded-full text-xs font-bold bg-pureBlack text-neutral-300 border border-hrgGold/25"); renderCatalog(); }
+        function openListingModal() { listingModal.classList.remove("hidden"); listingModal.classList.add("flex"); }
+        function closeListingModal() { listingModal.classList.add("hidden"); listingModal.classList.remove("flex"); }
+        function orderListing(id) { const item = getListings().find(x => x.id === id); if (!item) return; openOrderModal(item.division); document.getElementById("modal-details").value = `Waxaan rabaa: ${item.title} (${item.price}) - ${item.location}`; }
+        function escapeHtml(t) { return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+        function renderCatalog() {
+            const grid = document.getElementById("catalog-grid"), q = (document.getElementById("catalog-search")?.value || "").trim().toLowerCase();
+            let items = getListings();
+            if (currentCatalogFilter !== "ALL") items = items.filter(i => i.division === currentCatalogFilter);
+            if (q) items = items.filter(i => `${i.title} ${i.division} ${i.price} ${i.location} ${i.desc}`.toLowerCase().includes(q));
+            grid.innerHTML = items.length ? items.map(i => `<article class="card-hrg rounded-3xl p-6 flex flex-col justify-between"><div><div class="flex items-center justify-between gap-2 mb-4"><span class="text-[10px] font-bold uppercase text-hrgGold bg-pureBlack border border-hrgGold/35 px-2.5 py-1 rounded-full">${escapeHtml(i.division)}</span><span class="text-xs font-black text-hrgGold">${escapeHtml(i.price)}</span></div><h3 class="font-display text-lg font-black text-white mb-2">${escapeHtml(i.title)}</h3><p class="text-xs text-neutral-400 mb-3">${escapeHtml(i.location)}</p><p class="text-xs text-neutral-300 mb-6">${escapeHtml(i.desc)}</p></div><button onclick="orderListing(${i.id})" class="w-full py-2.5 px-4 rounded-full bg-hrgGold text-pureBlack font-bold text-xs">Dalbo / La Xiriir →</button></article>`).join("") : `<div class="col-span-full text-center py-10 text-neutral-400">Waxba looma helin.</div>`;
+        }
+        document.getElementById("hrg-listing-form").addEventListener("submit", e => { e.preventDefault(); const i = getListings(); i.unshift({ id: Date.now(), division: document.getElementById("list-division").value, title: document.getElementById("list-title").value.trim(), price: document.getElementById("list-price").value.trim(), location: document.getElementById("list-location").value.trim(), desc: document.getElementById("list-desc").value.trim() }); saveListings(i); e.target.reset(); closeListingModal(); setCatalogFilter("ALL"); });
+        function sendDraftToWhatsApp() { const m = encodeURIComponent(`Asc HRG, Waxaan dalbanayaa: ${document.getElementById("modal-division-input").value}\nMagaca: ${document.getElementById("modal-name").value}\nFaahfaahin: ${document.getElementById("modal-details").value}`); window.open(`https://wa.me/${HRG_WHATSAPP_NUMBER}?text=${m}`, "_blank"); }
+        function renderOrders() {
+            const list = document.getElementById("orders-list");
+            let items = [...getOrders().map(o => ({...o, kind:"order"})), ...getReports().map(r => ({...r, kind:"report"}))].sort((a,b) => b.id - a.id);
+            if (currentDrawerFilter === "order") items = items.filter(i => i.kind === "order");
+            else if (currentDrawerFilter === "report") items = items.filter(i => i.kind === "report");
+            list.innerHTML = items.length ? items.map(i => `<div class="rounded-2xl bg-pureBlack border border-hrgGold/25 p-4 space-y-2"><div class="flex justify-between"><span class="text-xs font-bold text-hrgGold">${escapeHtml(i.kind==="order"?i.division:i.type)}</span><button onclick="${i.kind==="order"?"deleteOrder":"deleteReport"}(${i.id})" class="text-xs text-neutral-400">Tirtir</button></div><p class="text-sm font-bold text-white">${escapeHtml(i.name)}</p><p class="text-xs text-neutral-300">${escapeHtml(i.kind==="order"?i.details:i.message)}</p></div>`).join("") : `<p class="text-center text-xs text-neutral-400 py-10">Weli waxba kuma jiraan.</p>`;
+        }
+        document.getElementById("hrg-order-form").addEventListener("submit", e => { e.preventDefault(); const o = getOrders(); o.unshift({ id: Date.now(), division: document.getElementById("modal-division-input").value, name: document.getElementById("modal-name").value.trim(), phone: document.getElementById("modal-phone").value.trim(), details: document.getElementById("modal-details").value.trim() }); saveOrders(o); e.target.reset(); document.getElementById("modal-success").classList.remove("hidden"); setTimeout(()=>{ closeOrderModal(); openOrdersDrawer(); }, 700); });
+        document.getElementById("hrg-report-form").addEventListener("submit", e => { e.preventDefault(); const r = { id: Date.now(), name: document.getElementById("report-name").value.trim(), contact: document.getElementById("report-contact").value.trim(), type: document.getElementById("report-type").value, message: document.getElementById("report-message").value.trim() }; const rs = getReports(); rs.unshift(r); saveReports(rs); document.getElementById("report-wa-link").href = `https://wa.me/${HRG_WHATSAPP_NUMBER}?text=${encodeURIComponent(r.type + ": " + r.message)}`; document.getElementById("report-email-link").href = `mailto:${HRG_OFFICE_EMAIL}?subject=${encodeURIComponent(r.type)}&body=${encodeURIComponent(r.message)}`; document.getElementById("report-confirmation").classList.remove("hidden"); e.target.reset(); });
+        window.addEventListener("DOMContentLoaded", () => { updateOrderBadge(); renderCatalog(); });
+    </script>
+</body>
+</html>
